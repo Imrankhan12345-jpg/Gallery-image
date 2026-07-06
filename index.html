@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Slider</title>
+    <style>
+        body{
+            background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAetI1t5K_z2GfcNZhIzd1kxBaB939TSFSOzUglwhq9g&s=10");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 80vh;
+        }
+        #div-id{
+            background-color: #333;
+            border:2px solid #333;
+            border-radius:20px; 
+            padding:8px; 
+            max-width:500px; 
+            height: 450px; 
+            text-align: center;
+            margin: 60px auto; /* Centered it nicely */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden; /* Keeps the sliding image inside the card border */
+        }
+        #div-id:hover{
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+        #PreviousBtn, #NextBtn{
+            height: 30px;
+            margin-top: 15px;
+            padding: 5px 15px;
+            border: 1px solid gray;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+            cursor: pointer; 
+            font-style: oblique;
+            font-weight: bold;
+            color: cadetblue;
+            background-color: rgb(4, 89, 92);
+        }
+        #PreviousBtn:hover, #NextBtn:hover{
+            transform: translateY(-5px);
+            box-shadow: 0 5px 5px rgba(0,0,0,0.3);
+            cursor: pointer;
+            background-color: rgb(41, 145, 110);
+            color: white;
+            font-style: oblique;
+            font-weight: bold;
+        }
+        #CarName {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            font-family: Arial, sans-serif;
+            margin-top: 30px;
+            color: cadetblue;
+            font-style: oblique;
+        }
+
+        /* --- Short & Simple Slide Animations --- */
+        .slide-left { animation: fromLeft 0.5s ease-out; }
+        .slide-right { animation: fromRight 0.5s ease-out; }
+        .slide-top { animation: fromTop 0.5s ease-out; }
+        .slide-bottom { animation: fromBottom 0.5s ease-out; }
+
+        @keyframes fromLeft {   0% { transform: translateX(-100%); opacity: 0; } 100% { transform: translateX(0); opacity: 1; } }
+        @keyframes fromRight {  0% { transform: translateX(100%); opacity: 0; }  100% { transform: translateX(0); opacity: 1; } }
+        @keyframes fromTop {    0% { transform: translateY(-100%); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+        @keyframes fromBottom { 0% { transform: translateY(100%); opacity: 0; }  100% { transform: translateY(0); opacity: 1; } }
+    </style>
+</head>
+<body>
+    <div id="div-id">
+        <div>
+        <img src="https://static.vecteezy.com/system/resources/thumbnails/067/391/282/small/clear-vehicle-outline-in-naturegraphy-photo.jpg"
+             id="Image"
+             style="width:100%; height:300px; object-fit: cover; border-radius: 12px;">
+        </div>
+        <div id="CarName">Sedan</div>
+        <br>
+        <button id="PreviousBtn" onclick="Previousbtn()" style="display:none;">Previous</button>
+        <button id="NextBtn" onclick="Nextbtn()">Next</button>
+    </div>
+
+    <script src="./app.19.js"></script>
+</body>
+</html>
